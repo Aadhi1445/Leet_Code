@@ -1,6 +1,7 @@
 class Solution:
     def romanToInt(self, s: str) -> int:
-        roman = {
+
+        d = {
             'I': 1,
             'V': 5,
             'X': 10,
@@ -10,14 +11,13 @@ class Solution:
             'M': 1000
         }
 
-        total = 0
+        ans = 0
 
-        for i in range(len(s)):
-            if i + 1 < len(s) and roman[s[i]] < roman[s[i + 1]]:
-                total -= roman[s[i]]
+        for i in range(len(s) - 1):
+            if d[s[i]] < d[s[i + 1]]:
+                ans -= d[s[i]]
             else:
-                total += roman[s[i]]
+                ans += d[s[i]]
 
-        return total
-
+        return ans + d[s[-1]]
         
